@@ -1,32 +1,70 @@
-# How to connect Trainerize to ChatGPT, Claude and any AI agent
+# Trainerize API integration and MCP server: connect Trainerize to ChatGPT, Claude and any AI agent
 
-**Yes, ChatGPT, Claude and other AI agents can work in your Trainerize account.** Cotlet.dev connects your signed-in Trainerize account to AI agents so you can manage clients, programs, check-ins and messages.
+Trainerize API integration and MCP server, unofficial, by Cotlet. Your AI works in your own signed-in Trainerize account: clients, programs, workouts, check-ins, nutrition, messages and payments, on the same screens your login opens. No developer and no Trainerize API key needed. Cotlet is independent and is not affiliated with Trainerize.
 
-## What you can ask
+**Does Trainerize have an API or an MCP server?** Trainerize has an official MCP server in its paid FitMetrics add-on ($149 a month plus $0.10 per AI action and $0.01 per MCP call, per Trainerize's FAQ, checked 22 Nov 2026), which connects Claude and ChatGPT and asks before it writes. Its API and webhooks need the Studio or Enterprise plan or FitMetrics, with 180 days of history. Trainerize has an official Zapier app on any plan and no Make or n8n app. Its export covers the client contact list and PDFs of workouts or programs, not workout history or body stats.
 
-> List my Trainerize clients who have not been active in the last 7 days and group them by trainer.
+## What personal trainers and coaches ask their AI to do in Trainerize
 
-> Show Alex Rivera's goals, current programs and body stats for the last 90 days.
+| Job | Ask your AI | Make it repeat |
+|---|---|---|
+| Last week's lifts before you program | "Show what Sarah lifted on each exercise last week before I write next week's program." | Before each program |
+| Monthly progress report | "Write each client's monthly progress report: PRs, strength gains and nutrition adherence." | Monthly |
+| Check-in replies | "Draft replies to this week's check-ins. I approve each one before it is sent." | Weekly |
+| Missed workouts | "List clients who missed a workout this week and draft a short message to each. Send nothing yet." | Weekly |
+| Failed payments | "List clients with a failed payment this month and draft a reminder for each." | Weekly |
+| Program from a spreadsheet | "Build this 12-week program in Trainerize from my spreadsheet." | When you write a program |
+| Start a group | "Add these 15 clients from the CSV and assign the Fall Shred program to all of them." | When a group starts |
+| Workout history out | "Export Sarah's workout history, body measurements and progress photos to a spreadsheet and a folder." | When a client asks or leaves |
+| Client data in a spreadsheet | "Put this week's completed workouts and check-ins per client in a spreadsheet." | Your own endpoint, called from Google Sheets |
+| New client from GoHighLevel | "Add the client who just paid as a Trainerize client with the starter program." | Your own endpoint, called from GoHighLevel or Make |
+| Invoices for Xero | "Download this month's invoices and transactions for my bookkeeper." | Monthly |
+| Leaving Trainerize | "Export all my programs and clients before I move to another platform." | Once |
 
-> Find check-ins submitted this week and summarize the answers that need a reply.
+Your AI asks you before it messages a client, assigns a program or changes anything. Payments stay in your hands: Cotlet refuses payments.
 
-> List my appointments for next Monday and send Sam Carter a message confirming the time.
+## Your own Trainerize API, built with Cotlet
 
-> Subscribe all clients tagged Challenge to the 6-week Shred master program starting Monday.
+Trainerize's API needs the Studio or Enterprise plan or the paid FitMetrics add-on. With Cotlet you build your own: your AI does the job once in your Cloud Browser, you save it as an endpoint, and you call it from Google Sheets, GoHighLevel, Make, n8n, Zapier, your own code.
+
+Examples you can build in a few minutes (none of them exists until you build it):
+
+| Endpoint you build | What it returns or does |
+|---|---|
+| `workouts-this-week` | completed and scheduled workouts per client, with the program |
+| `client-progress` | a client's lifts, body stats and check-ins for a period |
+| `missed-workouts` | clients who missed scheduled workouts in a period |
+| `check-ins` | this week's check-in answers per client |
+| `failed-payments` | clients with a failed or overdue payment |
+| `new-clients` | clients added in a period, with their trainer |
+| `add-client` | adds a client and assigns the program you name (writes only after you allow it) |
+
+Call it with your Cotlet API key, JSON in and JSON out:
+
+```bash
+curl -X POST https://cotlet.dev/api/v1/custom/workouts-this-week \
+  -H "Authorization: Bearer $COTLET_API_KEY" -H "Content-Type: application/json" -d '{}'
+```
+
+Limits: one call runs up to 90 seconds, writes wait for your consent, payments are blocked. Start here: https://cotlet.dev/app/custom-api/new?app=trainerize
 
 ## Connect in 2 minutes
 
-Get your API key at https://cotlet.dev/app and export it as `COTLET_API_KEY`.
+Sign up at https://cotlet.dev, sign in to Trainerize once in your Cloud Browser, then add Cotlet to your AI.
+
+### Claude
+
+Settings → Connectors → Add custom connector, paste `https://cotlet.dev/mcp/v1` and sign in with Cotlet.dev.
+
+### ChatGPT
+
+Open Plugins in ChatGPT, choose Create as a plugin, paste `https://cotlet.dev/mcp/v1` and sign in with Cotlet.dev. No API key needed.
 
 ### Claude Code
 
 ```bash
 claude mcp add --transport http cotlet https://cotlet.dev/mcp/v1 --header "Authorization: Bearer $COTLET_API_KEY"
 ```
-
-### ChatGPT
-
-Settings → Apps → add connector URL `https://cotlet.dev/mcp/v1`, then sign in with Cotlet.dev. No API key needed.
 
 ### Cursor
 
@@ -83,113 +121,58 @@ python3 trainerize_agent.py tools     # list Cotlet.dev tools
 python3 trainerize_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
-## Questions from Trainerize users
-
+## Questions from Trainerize trainers
 **Does Trainerize have an API?**
 
-Trainerize offers API and webhook documentation for some integrations, while Cotlet.dev provides a hosted connection to your signed-in Trainerize account for the client, program, check-in and messaging tools.
+Yes, on the Studio and Enterprise plans or with the paid FitMetrics add-on, with 180 days of history and a token from support. With Cotlet you build your own endpoints on any plan, in your signed-in account.
 
-**How do I connect Trainerize to ChatGPT?**
+**Does Trainerize have an official MCP server for Claude or ChatGPT?**
 
-Add Cotlet.dev in ChatGPT with the connector URL `https://cotlet.dev/mcp/v1/connect`, sign in to Trainerize once in your Cotlet.dev Cloud Browser, and ask ChatGPT in plain words.
+Yes, in the paid FitMetrics add-on ($149 a month plus usage, per Trainerize's FAQ, checked 22 Nov 2026). Cotlet is an unofficial alternative that works on any Trainerize plan, in the ChatGPT and Claude apps and in any MCP client, and asks before it changes anything.
 
-**Can I use Claude with Trainerize?**
+**Can I automate Trainerize with Make or n8n?**
 
-Yes. Add `https://cotlet.dev/mcp/v1/connect` as a custom connector in Claude, or use the Cotlet MCP server from Claude Code, and Claude can work with your Trainerize account.
+Trainerize has an official Zapier app and no Make or n8n app. With Cotlet you build your own endpoints and call them from Make, n8n or GoHighLevel.
 
-**What can the Trainerize MCP server do?**
+**How do I connect Trainerize to GoHighLevel?**
 
-Cotlet.dev provides 14 Trainerize tools for clients, body stats, check-ins, conversations, programs, appointments, messages, tags and client status in ChatGPT, Claude and other AI agents.
+Use Trainerize's Zapier app for new clients, or build your own endpoints with Cotlet, for example `add-client` and `check-ins`, and call them from GoHighLevel workflows.
+
+**Can Claude see what my client lifted last week before I write the program?**
+
+Yes. Your AI reads the client's workout history in your account and shows each lift next to the program you are writing.
+
+**Can ChatGPT write monthly progress reports from Trainerize data?**
+
+Yes. It reads each client's lifts, body stats and nutrition logs and drafts the report for you to check.
+
+**Can AI draft my weekly check-in replies?**
+
+Yes. It drafts a reply to each check-in and sends it only after your OK.
+
+**How do I export workout history, body measurements and progress photos?**
+
+Trainerize's export covers the client list and PDFs, not workout history or body stats. Your AI reads them from the screens your login opens and saves them to a spreadsheet and a folder.
+
+**How do I import a program from a spreadsheet?**
+
+Your AI builds the program in the workout builder from your spreadsheet, exercise by exercise, and shows you before saving.
+
+**How do I get Trainerize client data into Google Sheets every week?**
+
+Build a `workouts-this-week` or `check-ins` endpoint with Cotlet and call it from Google Sheets on a schedule.
 
 ## Find it on
 
-- [Trainerize on Cotlet.dev](https://cotlet.dev/integrations/trainerize-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=trainerize&utm_content=find)
+- [Trainerize API with Cotlet](https://cotlet.dev/integrations/api/trainerize?utm_source=github&utm_medium=readme&utm_campaign=trainerize&utm_content=find)
+- [Does Trainerize have an API or MCP server?](https://cotlet.dev/api-mcp-status/trainerize?utm_source=github&utm_medium=readme&utm_campaign=trainerize&utm_content=find)
 - [PyPI package trainerize-mcp](https://pypi.org/project/trainerize-mcp/)
-- [Odel](https://odel.app/modules/cotlet/trainerize)
-- [mcpbeat](https://mcpbeat.com/mcp-servers/cotlet/trainerize/)
-- [Step-by-step guide (PDF) on Internet Archive](https://archive.org/details/cotlet-connect-trainerize-to-ai-agents-guide)
 
-## Also works with
+## More fitness apps on Cotlet
 
-- [Mangomint MCP](https://github.com/cotlet-connect/mangomint-mcp)
-- [Wanderlog MCP](https://github.com/cotlet-connect/wanderlog-mcp)
-- [SmugMug MCP](https://github.com/cotlet-connect/smugmug-mcp)
-- [Garmin Connect MCP](https://github.com/cotlet-connect/garmin-mcp)
-- [Housecall Pro MCP](https://github.com/cotlet-connect/housecall-pro-mcp)
-- [Medium MCP](https://github.com/cotlet-connect/medium-mcp)
-- [Crexi MCP](https://github.com/cotlet-connect/crexi-mcp)
-- [DistroKid MCP](https://github.com/cotlet-connect/distrokid-mcp)
-- [LinkedIn MCP](https://github.com/cotlet-connect/linkedin-mcp)
-- [EstimateOne MCP](https://github.com/cotlet-connect/estimateone-mcp)
-- [Google Search Console MCP](https://github.com/cotlet-connect/google-search-console-mcp)
-- [Lichess MCP](https://github.com/cotlet-connect/lichess-mcp)
-- [Strava MCP](https://github.com/cotlet-connect/strava-mcp)
-- [StreamElements MCP](https://github.com/cotlet-connect/streamelements-mcp)
-- [Meetup MCP](https://github.com/cotlet-connect/meetup-mcp)
-- [AccuRanker MCP](https://github.com/cotlet-connect/accuranker-mcp)
-- [GetYourGuide MCP](https://github.com/cotlet-connect/getyourguide-mcp)
-- [Idealista MCP](https://github.com/cotlet-connect/idealista-mcp)
-- [Riverside MCP](https://github.com/cotlet-connect/riverside-mcp)
-- [Udemy MCP](https://github.com/cotlet-connect/udemy-mcp)
-- [Faire MCP](https://github.com/cotlet-connect/faire-mcp)
-- [Teachable MCP](https://github.com/cotlet-connect/teachable-mcp)
-- [Vagaro MCP](https://github.com/cotlet-connect/vagaro-mcp)
-- [Buildertrend MCP](https://github.com/cotlet-connect/buildertrend-mcp)
-- [Zoopla MCP](https://github.com/cotlet-connect/zoopla-mcp)
-- [Dribbble MCP](https://github.com/cotlet-connect/dribbble-mcp)
-- [Hostelworld MCP](https://github.com/cotlet-connect/hostelworld-mcp)
-- [Mashvisor MCP](https://github.com/cotlet-connect/mashvisor-mcp)
-- [Rent Manager MCP](https://github.com/cotlet-connect/rent-manager-mcp)
-- [ThriveCart MCP](https://github.com/cotlet-connect/thrivecart-mcp)
-- [Fresha MCP](https://github.com/cotlet-connect/fresha-mcp)
-- [Booksy MCP](https://github.com/cotlet-connect/booksy-mcp)
-- [BookingKoala MCP](https://github.com/cotlet-connect/bookingkoala-mcp)
-- [Milanote MCP](https://github.com/cotlet-connect/milanote-mcp)
-- [Partiful MCP](https://github.com/cotlet-connect/partiful-mcp)
-- [Contractor Foreman MCP](https://github.com/cotlet-connect/contractor-foreman-mcp)
-- [Pixieset MCP](https://github.com/cotlet-connect/pixieset-mcp)
-- [GlossGenius MCP](https://github.com/cotlet-connect/glossgenius-mcp)
-- [ZenMaid MCP](https://github.com/cotlet-connect/zenmaid-mcp)
-- [AroFlo MCP](https://github.com/cotlet-connect/aroflo-mcp)
-- [Simpro MCP](https://github.com/cotlet-connect/simpro-mcp)
-- [Workiz MCP](https://github.com/cotlet-connect/workiz-mcp)
-- [Kickserv MCP](https://github.com/cotlet-connect/kickserv-mcp)
-- [Service Autopilot MCP](https://github.com/cotlet-connect/service-autopilot-mcp)
-- [Boulevard MCP](https://github.com/cotlet-connect/boulevard-mcp)
-- [Mindbody MCP](https://github.com/cotlet-connect/mindbody-mcp)
-- [Meevo MCP](https://github.com/cotlet-connect/meevo-mcp)
-- [DaySmart MCP](https://github.com/cotlet-connect/daysmart-mcp)
-- [Acuity Scheduling MCP](https://github.com/cotlet-connect/acuity-scheduling-mcp)
-- [Jane App MCP](https://github.com/cotlet-connect/jane-app-mcp)
-- [FieldEdge MCP](https://github.com/cotlet-connect/fieldedge-mcp)
-- [Phorest MCP](https://github.com/cotlet-connect/phorest-mcp)
-- [DINGG MCP](https://github.com/cotlet-connect/dingg-mcp)
-- [Invoice Simple MCP](https://github.com/cotlet-connect/invoice-simple-mcp)
-- [PhotoShelter MCP](https://github.com/cotlet-connect/photoshelter-mcp)
-- [RazorSync MCP](https://github.com/cotlet-connect/razorsync-mcp)
-- [ShootProof MCP](https://github.com/cotlet-connect/shootproof-mcp)
-- [Invoice2go MCP](https://github.com/cotlet-connect/invoice2go-mcp)
-- [Appointy MCP](https://github.com/cotlet-connect/appointy-mcp)
-- [Contractor+ MCP](https://github.com/cotlet-connect/contractor-plus-mcp)
-- [Petpooja MCP](https://github.com/cotlet-connect/petpooja-mcp)
-- [Teachers Pay Teachers MCP](https://github.com/cotlet-connect/teachers-pay-teachers-mcp)
-- [Bloom MCP](https://github.com/cotlet-connect/bloom-mcp)
-- [AestheticsPro MCP](https://github.com/cotlet-connect/aestheticspro-mcp)
-- [Club OS MCP](https://github.com/cotlet-connect/club-os-mcp)
-- [EZ Lawn Biller MCP](https://github.com/cotlet-connect/ez-lawn-biller-mcp)
-- [Eversports Studio Manager MCP](https://github.com/cotlet-connect/eversports-studio-manager-mcp)
+- [TrueCoach MCP](https://github.com/cotlet-connect/truecoach-mcp)
+- [Everfit MCP](https://github.com/cotlet-connect/everfit-mcp)
+- [TrainHeroic MCP](https://github.com/cotlet-connect/trainheroic-mcp)
+- [PushPress MCP](https://github.com/cotlet-connect/pushpress-mcp)
 - [Exercise.com MCP](https://github.com/cotlet-connect/exercise-com-mcp)
-- [Gymdesk MCP](https://github.com/cotlet-connect/gymdesk-mcp)
-- [Iris Works MCP](https://github.com/cotlet-connect/iris-works-mcp)
-- [CoachingPortal MCP](https://github.com/cotlet-connect/coachingportal-mcp)
-- [CrewNest MCP](https://github.com/cotlet-connect/crewnest-mcp)
-- [Paired Plus MCP](https://github.com/cotlet-connect/paired-plus-mcp)
 - [ClubReady MCP](https://github.com/cotlet-connect/clubready-mcp)
-- [Joist MCP](https://github.com/cotlet-connect/joist-mcp)
-- [All apps connected through Cotlet.dev](https://github.com/cotlet-connect)
-
----
-
-More: https://cotlet.dev/integrations/trainerize-api-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=trainerize
-
-Start free: https://cotlet.dev/signup?app=trainerize&utm_source=github&utm_medium=readme&utm_campaign=trainerize
