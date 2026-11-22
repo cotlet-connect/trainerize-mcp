@@ -87,10 +87,6 @@ Copy `.cursor/mcp.json` from this repo into your project:
 
 This repo is a real MCP server. It speaks MCP over stdio, lists its Trainerize tools without any key, and forwards every tool call to the hosted Cotlet.dev server. The hosted URL above stays the recommended way. Use this when your client only starts local servers.
 
-```json
-{"mcpServers":{"trainerize":{"command":"uvx","args":["trainerize-mcp"],"env":{"COTLET_API_KEY":"your-key"}}}}
-```
-
 Or with Docker:
 
 ```bash
@@ -102,12 +98,7 @@ Tools: `trainerize_guide`, `trainerize_status`, `trainerize_open`, `trainerize_r
 
 ## Command line
 
-Python 3.10+, nothing else to install. From PyPI:
-
-```bash
-pip install trainerize-mcp        # or run it once: uvx trainerize-mcp connect
-trainerize-mcp connect
-```
+Python 3.10+, nothing else to install.
 
 Or straight from this repo:
 
@@ -166,7 +157,6 @@ Build a `workouts-this-week` or `check-ins` endpoint with Cotlet and call it fro
 
 - [Trainerize API with Cotlet](https://cotlet.dev/integrations/api/trainerize?utm_source=github&utm_medium=readme&utm_campaign=trainerize&utm_content=find)
 - [Does Trainerize have an API or MCP server?](https://cotlet.dev/api-mcp-status/trainerize?utm_source=github&utm_medium=readme&utm_campaign=trainerize&utm_content=find)
-- [PyPI package trainerize-mcp](https://pypi.org/project/trainerize-mcp/)
 
 ## More fitness apps on Cotlet
 
