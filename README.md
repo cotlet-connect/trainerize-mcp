@@ -112,6 +112,170 @@ python3 trainerize_agent.py tools     # list Cotlet.dev tools
 python3 trainerize_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in Trainerize
+
+These are real jobs Trainerize users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in Trainerize account.
+
+### Clients and onboarding
+
+#### How do I connect Trainerize to GoHighLevel so a new client, their payment and their onboarding forms flow without typing anything twice?
+
+Partly. Trainerize has a Zapier app with a New Client trigger but no native GoHighLevel link. With Cotlet, your agent copies a new client and their form answers between GoHighLevel and Trainerize, signed in in the same Cloud Browser. Nothing changes until you say yes.
+
+Ask your agent: "Take the new GoHighLevel contact Sam Reyes, add them as a client in Trainerize and copy their onboarding answers into the client notes. Show me first."
+
+As an API endpoint: Yes. Save the client creation as an endpoint in Cotlet and call it from n8n, Make or Zapier when GoHighLevel gets a new paid contact.
+
+#### How do I make Zapier create a Trainerize client the moment someone pays in Stripe, including a 30 day free trial?
+
+Yes. Trainerize has its own Stripe payments add-on and a Zapier app. With Cotlet, your agent adds the paid Stripe customer as a client in your signed-in Trainerize and assigns the program. Zapier or Make can call it for each payment. Nothing changes until you say yes.
+
+Ask your agent: "Read this week's new Stripe customers, add each as a Trainerize client and assign my starter program. Show me the list before adding."
+
+As an API endpoint: Yes. Save the client creation as an endpoint in Cotlet and call it from Zapier, Make or n8n whenever Stripe reports a payment.
+
+#### How do I bulk import clients from a CSV and assign the same program to all of them at once in Trainerize?
+
+Yes. Trainerize imports clients from a CSV file and can bulk assign actions. With Cotlet, your agent cleans your file, imports the clients in your signed-in account and assigns the same program to each. Nothing changes until you say yes.
+
+Ask your agent: "Import this client CSV into Trainerize and assign the 8 week starter program to every new client. Show me the cleaned list first."
+
+#### How do I connect Typeform or DocuSign to Trainerize so waivers and check-in forms go out and come back by themselves?
+
+Partly. Trainerize has waivers, PAR-Q and e-consultation forms, and e-signing through Zapier. With Cotlet, your agent checks which new clients have no signed waiver or form, sends the form and copies the answers into the client notes. Nothing is sent until you say yes.
+
+Ask your agent: "List Trainerize clients added this month with no signed waiver or PAR-Q and draft the message that sends each one the form."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier.
+
+### Programs and workouts
+
+#### Can Claude look at what my client lifted last Monday before I write next week's program in Trainerize?
+
+Yes. With Cotlet, Claude opens the client's logged workouts in your signed-in Trainerize, reads sets, reps and weights for last week and tells you what went up, what stalled and what was skipped, before you write the next one.
+
+Ask your agent: "Read Sam Reyes's logged workouts from last week in Trainerize and tell me which lifts progressed, stalled or were skipped."
+
+As an API endpoint: Yes. Save the weekly read as an endpoint in Cotlet and call it every Sunday from n8n, Make or Zapier to email you a summary.
+
+#### Can AI build a whole 12 week program in Trainerize, not just one workout at a time?
+
+Partly. Trainerize has an AI Workout Builder for one workout from written instructions. With Cotlet, your agent plans the 12 weeks and builds each workout in the program, signed in in your Trainerize account. Nothing changes until you say yes.
+
+Ask your agent: "Build a 12 week, 4 day strength program in Trainerize for a beginner with a gym, one workout per day. Show me the plan before building."
+
+#### How do I import a program I wrote in a spreadsheet into Trainerize instead of clicking every exercise?
+
+Yes. Trainerize has Master Programs and a progression spreadsheet editor. With Cotlet, your agent reads your spreadsheet and builds the same workouts in a Master Program in your signed-in account, exercise by exercise. Nothing changes until you say yes.
+
+Ask your agent: "Read my Google Sheet with the 8 week program and build the same workouts in a Trainerize Master Program. Show me the exercise match first."
+
+#### Can AI set macros and write a meal plan for a client in Trainerize from their goals?
+
+Yes. Trainerize has a Smart Meal Planner and a Flexible Meal Planner on its own. With Cotlet, your agent reads the client's goals and profile in your signed-in account, proposes macros and builds the meal plan for you to check. Nothing changes until you say yes.
+
+Ask your agent: "Read Sam Reyes's goals and profile in Trainerize, propose daily macros and draft a one week meal plan. Show me before saving."
+
+### Check-ins and messages
+
+#### Can an AI draft my weekly check-in replies to Trainerize clients so I only approve them?
+
+Yes. With Cotlet, your agent reads each client's check-in, workouts and nutrition in your signed-in Trainerize and drafts a short reply in your voice. Nothing is sent until you say yes.
+
+Ask your agent: "Read this week's Trainerize check-ins and draft a short reply to each client in my tone. Do not send anything."
+
+As an API endpoint: Yes. Save the draft step as an endpoint in Cotlet and call it every Friday from n8n, Make or Zapier.
+
+#### Can an AI agent message every Trainerize client who missed a workout this week?
+
+Yes. Trainerize tracks compliance and has automated messages. With Cotlet, your agent lists the clients with a missed workout this week in your signed-in account and drafts a personal message for each. Nothing is sent until you say yes.
+
+Ask your agent: "List Trainerize clients who missed a scheduled workout this week and draft a short, kind message to each. Do not send yet."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every Friday from n8n, Make or Zapier.
+
+#### Can Claude or ChatGPT reply to client comments on workouts and nutrition logs in Trainerize?
+
+Yes. With Cotlet, Claude or ChatGPT reads new comments on workouts and nutrition logs in your signed-in Trainerize and drafts a reply for each. Nothing is sent until you say yes.
+
+Ask your agent: "Read the new client comments on workouts and food logs in Trainerize and draft a short reply to each. Do not send them."
+
+#### How do I schedule one auto-message to all clients at once instead of editing every client's calendar in Trainerize?
+
+Yes. Trainerize has business-level automated messages and program auto-messages. With Cotlet, your agent adds the same message on the same day to each client's calendar in your signed-in account when the built-in options do not fit. Nothing changes until you say yes.
+
+Ask your agent: "Schedule this message to every active Trainerize client for next Monday at 8 am. Show me the client list before scheduling."
+
+#### How do I send a recurring weekly check-in form to every client automatically and get notified when it is filled in Trainerize?
+
+Partly. Trainerize can send check-in forms and e-consultation forms. With Cotlet, your agent checks who has not filled in this week's form and drafts a reminder, and lists the new answers for you. Nothing is sent until you say yes.
+
+Ask your agent: "List Trainerize clients who have not filled in this week's check-in form and draft a short reminder for each."
+
+As an API endpoint: Yes. Turn the form check into an endpoint in Cotlet and call it each Thursday from n8n, Make or Zapier.
+
+### Reports and data
+
+#### Can ChatGPT write each client's monthly progress report (PRs, strength gains, nutrition) from their Trainerize data?
+
+Yes. Trainerize has a Client Insights Dashboard. With Cotlet, ChatGPT reads each client's workouts, measurements and nutrition in your signed-in account and writes a short monthly report, with the data your login shows.
+
+Ask your agent: "Write a one page monthly progress report for Sam Reyes from Trainerize: PRs, strength gains, body measurements and nutrition compliance."
+
+As an API endpoint: Yes. Save the report as an endpoint in Cotlet and call it on the first of each month from n8n, Make or Zapier.
+
+#### How do I get my Trainerize client data into Google Sheets automatically every week?
+
+Yes. Trainerize's Zapier app has triggers such as New Client and Habit Completed. With Cotlet, your agent reads each client's workouts and check-ins in your signed-in account and adds rows to Google Sheets, signed in in the same Cloud Browser. Nothing is added until you say yes.
+
+Ask your agent: "Read this week's workout compliance for every Trainerize client and add a row per client to my Google Sheet."
+
+As an API endpoint: Yes. Save the weekly read as an endpoint in Cotlet and call it every Sunday from n8n, Make or Zapier.
+
+#### How do I export all my clients' workout history, body measurements and progress photos from Trainerize?
+
+Yes. Trainerize itself exports the client list as CSV and workouts as PDF, and says workout history and measurements cannot be exported. With Cotlet, your agent reads them client by client from your signed-in account into a spreadsheet, with links to progress photos.
+
+Ask your agent: "Read every Trainerize client's workout history and body measurements and give me one spreadsheet, plus a list of links to their progress photos."
+
+As an API endpoint: Yes. Save the export as an endpoint in Cotlet and call it every month from n8n, Make or Zapier to keep a backup.
+
+#### How can a client take their own data with them when they leave their coach on Trainerize?
+
+Partly. Trainerize says client-specific data such as workout history and body measurements cannot be exported. With Cotlet, a coach's agent reads one client's history from your signed-in account and gives it to them as a spreadsheet or PDF, with the data your login shows.
+
+Ask your agent: "Collect Sam Reyes's workout history, body measurements and weights from Trainerize into one spreadsheet I can give to them."
+
+#### How do I move my programs and clients from Trainerize to another platform without rebuilding everything?
+
+Partly. Trainerize exports the client list as CSV and programs as PDF only. With Cotlet, your agent reads your Master Programs exercise by exercise into a spreadsheet and, if you want, builds them in the other platform, signed in in the same Cloud Browser. Nothing changes until you say yes.
+
+Ask your agent: "Read my Trainerize Master Programs, list every workout and exercise with sets and reps in one spreadsheet and show me the first program."
+
+### Payments and integrations
+
+#### Can AI tell me which Trainerize clients had a failed payment and send them a reminder?
+
+Yes. Trainerize has an Invoices section per client and a failed payment help article. With Cotlet, your agent lists clients with a failed payment in your signed-in account and drafts a reminder for each. Nothing is sent until you say yes.
+
+Ask your agent: "List Trainerize clients with a failed payment this month and draft a short, polite reminder message for each. Do not send."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every morning from n8n, Make or Zapier.
+
+#### How do I send my Trainerize invoices to Xero or QuickBooks without downloading PDFs one by one?
+
+Yes. With Cotlet, your agent reads invoices in your signed-in Trainerize and enters them in Xero or QuickBooks, signed in in the same Cloud Browser, with the amount, client and date. Nothing is added until you say yes.
+
+Ask your agent: "Read last month's Trainerize invoices and list each with client, date and amount. Then enter them in Xero after I approve the list."
+
+As an API endpoint: Yes. Save the invoice read as an endpoint in Cotlet and call it monthly from n8n, Make or Zapier.
+
+#### Why is MyFitnessPal not syncing with Trainerize, and how do I connect Garmin, Samsung Health or Whoop?
+
+Partly. Trainerize connects MyFitnessPal, Garmin and Google Health Connect itself and lists current sync problems on a Known Issues page. With Cotlet, your agent checks the client's Connect tab and the Known Issues page and tells you what is off. Clients still connect their own accounts.
+
+Ask your agent: "Check Sam Reyes's integration status in Trainerize and the Known Issues page and tell me why MyFitnessPal data is not showing."
+
 ## Questions from Trainerize trainers
 **Does Trainerize have an API?**
 
