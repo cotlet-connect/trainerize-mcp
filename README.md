@@ -120,7 +120,7 @@ These are real jobs Trainerize users asked about. Cotlet lets ChatGPT, Claude or
 
 #### How do I connect Trainerize to GoHighLevel so a new client, their payment and their onboarding forms flow without typing anything twice?
 
-Partly. Trainerize has a Zapier app with a New Client trigger but no native GoHighLevel link. With Cotlet, your agent copies a new client and their form answers between GoHighLevel and Trainerize, signed in in the same Cloud Browser. Nothing changes until you say yes.
+Yes. Trainerize has a Zapier app but no native GoHighLevel link. With Cotlet, an automation checks GoHighLevel for new paid contacts every 15 minutes in the cloud, adds each as a Trainerize client and copies their form answers into the notes. Nothing is added until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "Take the new GoHighLevel contact Sam Reyes, add them as a client in Trainerize and copy their onboarding answers into the client notes. Show me first."
 
@@ -142,7 +142,7 @@ Ask your agent: "Import this client CSV into Trainerize and assign the 8 week st
 
 #### How do I connect Typeform or DocuSign to Trainerize so waivers and check-in forms go out and come back by themselves?
 
-Partly. Trainerize has waivers, PAR-Q and e-consultation forms, and e-signing through Zapier. With Cotlet, your agent checks which new clients have no signed waiver or form, sends the form and copies the answers into the client notes. Nothing is sent until you say yes.
+Yes. Trainerize has waivers, PAR-Q and e-consultation forms. With Cotlet, an automation checks daily in the cloud which new clients have no signed waiver or form, sends it and copies the answers into the client notes. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List Trainerize clients added this month with no signed waiver or PAR-Q and draft the message that sends each one the form."
 
@@ -160,7 +160,7 @@ As an API endpoint: Yes. Save the weekly read as an endpoint in Cotlet and call 
 
 #### Can AI build a whole 12 week program in Trainerize, not just one workout at a time?
 
-Partly. Trainerize has an AI Workout Builder for one workout from written instructions. With Cotlet, your agent plans the 12 weeks and builds each workout in the program, signed in in your Trainerize account. Nothing changes until you say yes.
+Yes. Trainerize has an AI Workout Builder for one workout from written instructions. With Cotlet, your agent plans the 12 weeks and builds each workout in the program, signed in in your Trainerize account. Nothing is changed until you say yes. After that it builds the whole program itself.
 
 Ask your agent: "Build a 12 week, 4 day strength program in Trainerize for a beginner with a gym, one workout per day. Show me the plan before building."
 
@@ -208,7 +208,7 @@ Ask your agent: "Schedule this message to every active Trainerize client for nex
 
 #### How do I send a recurring weekly check-in form to every client automatically and get notified when it is filled in Trainerize?
 
-Partly. Trainerize can send check-in forms and e-consultation forms. With Cotlet, your agent checks who has not filled in this week's form and drafts a reminder, and lists the new answers for you. Nothing is sent until you say yes.
+Yes. Trainerize can send check-in forms and e-consultation forms. With Cotlet, an automation checks weekly in the cloud who has not filled in the form, sends them a reminder and lists the new answers for you. Nothing is sent until you say yes to the rule once. After that it runs on its own.
 
 Ask your agent: "List Trainerize clients who have not filled in this week's check-in form and draft a short reminder for each."
 
